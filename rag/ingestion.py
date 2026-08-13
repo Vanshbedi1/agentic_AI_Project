@@ -1,0 +1,19 @@
+from pathlib import Path
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+def load_documents(pdf_path: str):
+
+    loader = PyPDFLoader(pdf_path)
+
+    documents = loader.load()
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size = 500,
+        chunk_overlap =50
+    )
+
+    chunks = splitter.split_documents(documents)
+
+    return chunks
+
