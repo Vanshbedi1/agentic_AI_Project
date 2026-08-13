@@ -1,6 +1,6 @@
 from rag.ingestion import load_documents
 from rag.vectorstore import create_vectorstore
-from models.bitnet import ask_bitnet
+from models.qwen import ask_qwen
 
 vectorstore = None
 
@@ -43,4 +43,4 @@ Question:
 Answer:
 """
 
-    return ask_bitnet(prompt)
+    return ask_qwen(prompt)

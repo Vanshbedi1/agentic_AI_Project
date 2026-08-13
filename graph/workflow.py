@@ -7,8 +7,14 @@ class AgentState(TypedDict):
     question: str
     answer: str
     route: str
+    image: object
 
 def supervisor(state: AgentState):
+
+    if state["image"] is not None:
+        return {
+            "route": "vision"
+        }
 
     question = state["question"].lower()
 
@@ -54,13 +60,21 @@ def route_agent(state: AgentState):
 
     return state["route"]
 
+def vision_node(state):
+    answer = vision_agent(
+        state["image"],
+        state["question"]
+    )
 
+    return {"answer": answer}
 
 builder = StateGraph(AgentState)
 
 builder.add_node("supervisor", supervisor)
 builder.add_node("general", general_node)
 builder.add_node("rag", rag_node)
+builder.add_node("vision", vision_node)
+
 
 
 builder.add_edge(START, "supervisor")
@@ -70,9 +84,11 @@ builder.add_conditional_edges(
     route_agent,
     {
         "general" : "general",
-        "rag" : "rag"
+        "rag" : "rag",
+        "vision": "vision"
     }
 )
+
 
 builder.add_edge("general",END)
 builder.add_edge(

@@ -1,8 +1,19 @@
-def general_agent(question):
-    """
-    handle general user question
-    """
+from models.qwen import ask_qwen
 
-    return f"you asked:{question}"
+
+def general_agent(question: str) -> str:
+
+    prompt= f"""
+You are a helpful AI assistant.
+
+Answer the user's question clearly and accuractely,
+
+user question:
+{question}
+"""
+
+    answer = ask_qwen(prompt)
+
+    return answer
 
     
