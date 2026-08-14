@@ -1,2 +1,13 @@
+torch
+transformers
+accelerate 
 langgraph
 langchain-core
+sentence-transformers
+faiss-cpu
+pymupdf
+openai-whisper
+fastapi
+uvicorn
+streamlit
+python-multipart

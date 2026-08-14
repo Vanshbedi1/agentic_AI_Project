@@ -4,13 +4,13 @@ from models.qwen import ask_qwen
 
 vectorstore = None
 
-def build_rag(pdf_path: str):
+def index_document(pdf_path: str):
 
     global vectorstore
 
     documents = load_documents(pdf_path)
 
-    vectorstore = create_vectorstores(documents)
+    vectorstore = create_vectorstore(documents)
 
     return "RAG databases created successfully"
 

@@ -1,33 +1,49 @@
-from graph.workflow import graph
-from agents.rag_agent import build_rag
+from agents.supervisor import route_request
+from agents.general_agent import general_agent
+from agents.rag_agent import index_document, rag_agent
 
-pdf = input(
-    "\n PDF path( press Enter to skip): "
-)
+def main():
 
-if pdf:
+    print("=" * 50)
+    print(" MULTIMODAL AI ASSISTANT")
+    print("=" * 50)
 
-    print("\n Indexing PDF...")
-
-    print(
-        build_rag(pdf)
-    )
-while True:
-
-    question = input(
-        "\nAsk: "
+    pdf_path = input(
+        "\nPDF path (press Enter to skip)"
     )
 
-    if question.lower() == "exit":
-        break
+    has_document = False
 
-    result = graph.invoke(
-        {
-            "question": question,
-            "answer": "",
-            "route": ""
-        }
-    )
+    if pdf_path:
 
-print(result["answer"])
+        print("\nIndexing PDF...")
 
+        chunks = index_document(pdf_path)
+
+        has_document = True
+
+    while True:
+
+        question = input("\nAsk: ")
+
+        if question.lower() == "exit":
+            break
+
+        route = route_request(question, has_document)
+
+        print(f"\nAgent: {route}")
+
+        if route == "rag":
+
+            answer = rag_agent(question)
+
+        else:
+
+            answer = general_agent(question)
+
+            print("\nAI:")
+            print(answer)
+
+
+if __name__ == "__main__":
+    main()
